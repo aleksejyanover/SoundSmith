@@ -107,6 +107,19 @@ const Accounts = {
     return a.tokens;
   },
 
+  /* демо-покупка Talking */
+  buyDemo(tokens, priceRub) {
+    const a = this.acc();
+    if (!a) throw new Error("Чтобы покупать Talking, войди в аккаунт");
+    a.tokens += tokens;
+    if (!Array.isArray(a.purchases)) a.purchases = [];
+    a.purchases.unshift({ tokens, price: priceRub, at: Date.now() });
+    if (a.purchases.length > 20) a.purchases.length = 20;
+    this.persist();
+    this.changed();
+    return a.tokens;
+  },
+
   songKey() { return this.current ? "ss_song_" + this.current : "soundsmith-song-v1"; }
 };
 

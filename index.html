@@ -41,6 +41,7 @@
     <button class="tab" data-tab="melody">🎼 Мелодия</button>
     <button class="tab" data-tab="drums">🥁 Барабаны</button>
     <button class="tab" data-tab="song">🎵 Песня</button>
+    <button class="tab" data-tab="shop">🛒 Магазин</button>
     <button class="tab" data-tab="talking">🤖 Talking</button>
     <button class="tab" data-tab="account">👤 Аккаунт</button>
   </nav>
@@ -152,6 +153,49 @@
         </div>
       </div>
     </section>
+    <!-- ============ SHOP ============ -->
+    <section class="panel" id="tab-shop">
+      <div class="panel-head">
+        <h2>🛒 Магазин Talking</h2>
+        <p>Покупай Talking для ИИ-генераций. <b>Демо-оплата</b>: настоящие деньги не списываются и данные карты никуда не отправляются.</p>
+      </div>
+
+      <div class="shop-grid">
+        <div class="card pack">
+          <div class="pack-emoji">🪙</div>
+          <h3>Маленький запас</h3>
+          <div class="pack-tokens">100 <span>Talking</span></div>
+          <div class="pack-price">79 ₽</div>
+          <p class="hint">≈ 5 песен или 10 секций</p>
+          <button class="btn pack-buy" data-n="100" data-price="79">Купить</button>
+        </div>
+
+        <div class="card pack popular">
+          <div class="pack-badge">выбор музыканта</div>
+          <div class="pack-emoji">✨</div>
+          <h3>Большой альбом</h3>
+          <div class="pack-tokens">350 <span>Talking</span></div>
+          <div class="pack-price">199 ₽</div>
+          <p class="hint">≈ 17 песен + бонус 20 сверху</p>
+          <button class="btn btn-export pack-buy" data-n="350" data-price="199" data-bonus="20">Купить</button>
+        </div>
+
+        <div class="card pack">
+          <div class="pack-emoji">👑</div>
+          <h3>Безлимит на творчество</h3>
+          <div class="pack-tokens">1000 <span>Talking</span></div>
+          <div class="pack-price">499 ₽</div>
+          <p class="hint">≈ 50 песен без пауз</p>
+          <button class="btn pack-buy" data-n="1000" data-price="499">Купить</button>
+        </div>
+      </div>
+
+      <div class="card" id="shopHistory">
+        <h2>История покупок</h2>
+        <ul class="purchase-list" id="purchaseList"></ul>
+      </div>
+    </section>
+
     <!-- ============ TALKING (AI) ============ -->
     <section class="panel" id="tab-talking">
       <div class="panel-head">
@@ -201,10 +245,47 @@
     <span>SoundSmith — делай музыку прямо в браузере. Без регистрации, бесплатно.</span>
   </footer>
 
+  <!-- ============ МОДАЛКА ДЕМО-ОПЛАТЫ ============ -->
+  <div class="modal-overlay" id="payOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="payTitle">💳 Демо-оплата</h3>
+      <p class="hint">Тестовый режим: деньги не списываются, данные карты не отправляются и не сохраняются. Для демо введи карту <b>4242 4242 4242 4242</b>.</p>
+
+      <div class="pay-form" id="payForm">
+        <label>Номер карты
+          <input type="text" id="payCard" placeholder="4242 4242 4242 4242" inputmode="numeric" maxlength="19" autocomplete="off">
+        </label>
+        <div class="row">
+          <label>Срок
+            <input type="text" id="payExp" placeholder="ММ/ГГ" maxlength="5" inputmode="numeric" autocomplete="off">
+          </label>
+          <label>CVC
+            <input type="text" id="payCvc" placeholder="123" maxlength="3" inputmode="numeric" autocomplete="off">
+          </label>
+        </div>
+        <label>Имя на карте
+          <input type="text" id="payName" placeholder="ALEKSEY YANOVER" autocomplete="off">
+        </label>
+        <p class="hint err" id="payMsg"></p>
+        <div class="row">
+          <button class="btn btn-export" id="payGo">Оплатить</button>
+          <button class="btn btn-ghost" id="payCancel">Отмена</button>
+        </div>
+      </div>
+
+      <div class="pay-success" id="paySuccess" hidden>
+        <div class="pay-check">✅</div>
+        <p id="paySuccessText"></p>
+        <button class="btn btn-export" id="payDone">Отлично!</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/audio.js"></script>
   <script src="js/accounts.js"></script>
   <script src="js/ai.js"></script>
   <script src="js/account-ui.js"></script>
+  <script src="js/shop.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
